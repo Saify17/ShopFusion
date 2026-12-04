@@ -2,7 +2,8 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCartApi, removeFromCart } from "../redux/slices/cartSlice";
 import Swal from 'sweetalert2'
-import FavButton from '../components/FavButton'
+import FavButton from '../components/FavButton' 
+import { getReviewCount, truncateText } from '../lib/productUtils'
 
 const ProductCard = ({ product }) => {
   const navigate = useNavigate();
@@ -69,7 +70,8 @@ const ProductCard = ({ product }) => {
           <p className="text-xs text-gray-500 truncate ml-2">{product.category}</p>
         </div>
         <h3 onClick={handleCardClick} className="font-semibold text-gray-900 mt-1 line-clamp-1 hover:text-blue-600 cursor-pointer">{product.title}</h3>
-        <p className="text-xs text-gray-500 mt-1 line-clamp-2 h-8">{product.description}</p>
+        <p className="text-xs text-gray-500 mt-1 leading-4 min-h-8">{truncateText(product.description, 90)}</p>
+        <button onClick={handleCardClick} className="text-xs text-blue-600 hover:underline mt-0.5 cursor-pointer">Read more →</button>
 
         <div className="mt-3 flex items-end justify-between">
           <div>
@@ -78,7 +80,7 @@ const ProductCard = ({ product }) => {
           </div>
           <div className="text-right">
             <p className="text-sm font-medium">⭐ {product.rating}</p>
-            <p className="text-xs text-gray-500">{product.reviews?.length} reviews</p>
+            <p className="text-xs text-gray-500">{getReviewCount(product)} reviews</p>
           </div>
         </div>
 
