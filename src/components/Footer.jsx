@@ -30,7 +30,7 @@ const Footer = () => {
               <Phone size={13} className="text-[#39ff14]" /> +92 304 7437115
             </p>
             <p className="flex items-center gap-2">
-              <Mail size={13} className="text-[#00f5ff]" /> @shopefusion.com
+              <Mail size={13} className="text-[#00f5ff]" /> support@shopfusion.com
             </p>
           </div>
         </div>
