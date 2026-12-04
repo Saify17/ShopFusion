@@ -30,7 +30,7 @@ const ContactHelp = () => {
           <div className="space-y-4 text-sm">
             <div>
               <span className="font-semibold block text-gray-900">Email:</span>
-              <span className="text-gray-600">@shopefusion.com</span>
+              <span className="text-gray-600">support@shopfusion.com</span>
             </div>
             <div>
               <span className="font-semibold block text-gray-900">Phone:</span>
