@@ -3,7 +3,8 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchingSingleProduct } from "../redux/slices/productsSlice";
 import { addToCartApi, removeFromCart } from "../redux/slices/cartSlice";
-import FavButton from '../components/FavButton'
+import FavButton from '../components/FavButton' 
+import { getReviewCount } from '../lib/productUtils'
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -86,7 +87,7 @@ const ProductDetails = () => {
             <div className="flex items-center gap-1">
               <span className="text-yellow-500">⭐</span>
               <span className="font-semibold">{product.rating}</span>
-              <span className="text-gray-500 text-sm">({product.reviews?.length} reviews)</span>
+              <span className="text-gray-500 text-sm">({getReviewCount(product)} reviews)</span>
             </div>
             <span className="text-gray-300">|</span>
             <span className={`text-sm ${product.stock > 0 ? 'text-green-600' : 'text-red-600'}`}>{product.stock > 0 ? 'In Stock' : 'Out of Stock'}</span>
